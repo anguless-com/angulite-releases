@@ -40,6 +40,28 @@
   The .exe's 2/70 is direct evidence for the WIN-sign backlog item: code-signing would
   clear both these flags and the SmartScreen warning in one purchase. A NEW RELEASE
   NEEDS NEW SCANS — the hashes change, so these links will not cover it.
+
+  2026-08-18 — v0.4.0 PUBLISHED. This file was rewritten for it, and the reason is worth
+  remembering: publishing v0.4.0 while this page still named 0.3.4 files made EVERY
+  download link 404, because they all point through /releases/latest/download/<filename>
+  and the new release does not carry the old filenames. The page was a dead funnel until
+  this edit. Publishing a release and updating this file are ONE job, not two.
+
+  v0.4.0 SHA256, taken from the PUBLISHED artifacts (not a local build):
+    x64-setup.exe  8df13c2491c2d57136144a2df7ced19a80d0a8b1c853b70306b027c9e3bf687a
+    aarch64.dmg    35b51ce87730ebc65e65ff5110da440eb3adbc714edd7d33602a3b032d01e1df
+    x64.dmg        a561893e94e07d2d6e14d22ca32035bea37b33d34272fcfa9300207740f64e21
+
+  VIRUSTOTAL IS PENDING for v0.4.0 — there is no VT API key on any dev machine, so the
+  scan is a manual drag-and-drop of the three files at virustotal.com. Until then the
+  VT table is REMOVED rather than left pointing at 0.3.4 hashes: a permalink keyed by a
+  hash that is not the file being offered is a false claim, and this page's whole pitch
+  is that you do not have to take our word for it. To restore it, scan the three files,
+  then re-add the table with links of the form
+  https://www.virustotal.com/gui/file/<sha256-from-the-list-above>.
+
+  Both .dmg files ARE notarized + stapled this time (spctl: accepted, Notarized
+  Developer ID), so the macOS install section no longer teaches a Gatekeeper workaround.
 -->
 
 # AnguLite
@@ -51,59 +73,58 @@ Windows & macOS.
 
 ---
 
-## ⬇️ Tải về / Download — v0.3.4
+## ⬇️ Tải về / Download — v0.4.0
 
 | Hệ điều hành | File | Dung lượng |
 |---|---|---|
-| **Windows 10/11** (64-bit) | [`AnguLite_0.3.4_x64-setup.exe`](https://github.com/anguless-com/angulite-releases/releases/latest/download/AnguLite_0.3.4_x64-setup.exe) | 9.4 MB |
-| **macOS** (Apple Silicon — M1/M2/M3/M4) | [`AnguLite_0.3.4_aarch64.dmg`](https://github.com/anguless-com/angulite-releases/releases/latest/download/AnguLite_0.3.4_aarch64.dmg) | 11.9 MB |
-| **macOS** (Intel) | [`AnguLite_0.3.4_x64.dmg`](https://github.com/anguless-com/angulite-releases/releases/latest/download/AnguLite_0.3.4_x64.dmg) | 12.5 MB |
+| **Windows 10/11** (64-bit) | [`AnguLite_0.4.0_x64-setup.exe`](https://github.com/anguless-com/angulite-releases/releases/latest/download/AnguLite_0.4.0_x64-setup.exe) | 7.3 MB |
+| **macOS** (Apple Silicon — M1/M2/M3/M4) | [`AnguLite_0.4.0_aarch64.dmg`](https://github.com/anguless-com/angulite-releases/releases/latest/download/AnguLite_0.4.0_aarch64.dmg) | 8.7 MB |
+| **macOS** (Intel) | [`AnguLite_0.4.0_x64.dmg`](https://github.com/anguless-com/angulite-releases/releases/latest/download/AnguLite_0.4.0_x64.dmg) | 9.5 MB |
 
 > Không chắc máy Mac nào? → Apple menu →  About This Mac. Thấy "Apple M1/M2/M3/M4" thì tải bản
 > Apple Silicon, thấy "Intel" thì tải bản Intel.
 
 ### 🔒 Kiểm tra file (khuyến khích) / Verify your download
 
-**Quét virus / Virus scan** — kết quả VirusTotal cho đúng 3 file ở bảng trên:
-
-| File | VirusTotal |
-|---|---|
-| `AnguLite_0.3.4_x64-setup.exe` | [xem kết quả](https://www.virustotal.com/gui/file/ee4674fc1d90b64062df02d1a6399a3561fc569f307529a39b1b954c697e5f2b) |
-| `AnguLite_0.3.4_aarch64.dmg` | [xem kết quả](https://www.virustotal.com/gui/file/d36c56c2d500700262a3ce0d54c7df4c1578184927e43b2af2aabf4a50be4c8d) |
-| `AnguLite_0.3.4_x64.dmg` | [xem kết quả](https://www.virustotal.com/gui/file/2f69a426a0029295546d178fd92d9a1fb86dc5717a6585a0def242e4c2cb525c) |
-
-> Link trỏ theo mã SHA256 bên dưới, nên nó luôn ứng với **đúng** file bạn tải — không phải
-> một bản build khác.
-
-**Hai file `.dmg` cho macOS: 0/61 và 0/58 — không một engine nào báo gì.** (Hai mẫu số
-lệch nhau chỉ vì mỗi lần quét VirusTotal chạy số engine khác nhau.)
-
-**File `.exe` cho Windows: 2/70.** Nói thẳng để bạn khỏi bất ngờ khi tự quét: hai cảnh báo
-đó là **suy đoán tự động dành cho ứng dụng chưa mua chứng chỉ ký số**, không phải phát hiện
-mã độc thật — Sophos xếp loại "PUA" (phần mềm *có thể* không mong muốn), SecureAge là engine
-nhỏ vốn hay báo nhầm với file chưa ký. **Microsoft Defender — chính công cụ quét máy bạn —
-cùng Kaspersky, BitDefender, ESET, Avast, Malwarebytes, Symantec và 62 engine khác đều báo
-sạch.** Đây cũng đúng là lý do trang này công bố SHA256: để bạn không phải tin lời chúng tôi.
-
 **SHA256** — so sánh với file bạn vừa tải để chắc chắn không bị sửa đổi:
 
 ```
-ee4674fc1d90b64062df02d1a6399a3561fc569f307529a39b1b954c697e5f2b  AnguLite_0.3.4_x64-setup.exe
-d36c56c2d500700262a3ce0d54c7df4c1578184927e43b2af2aabf4a50be4c8d  AnguLite_0.3.4_aarch64.dmg
-2f69a426a0029295546d178fd92d9a1fb86dc5717a6585a0def242e4c2cb525c  AnguLite_0.3.4_x64.dmg
+8df13c2491c2d57136144a2df7ced19a80d0a8b1c853b70306b027c9e3bf687a  AnguLite_0.4.0_x64-setup.exe
+35b51ce87730ebc65e65ff5110da440eb3adbc714edd7d33602a3b032d01e1df  AnguLite_0.4.0_aarch64.dmg
+a561893e94e07d2d6e14d22ca32035bea37b33d34272fcfa9300207740f64e21  AnguLite_0.4.0_x64.dmg
 ```
+
+Cách kiểm: `shasum -a 256 <file>` trên macOS, `certutil -hashfile <file> SHA256` trên Windows.
+
+**Chữ ký số / Code signing.** Hai file `.dmg` được **ký bằng Apple Developer ID và đã
+notarize** — bạn mở bằng một cú double-click bình thường, không gặp cảnh báo Gatekeeper,
+và có thể tự kiểm bằng `spctl -a -vvv -t open --context context:primary-signature <file>`
+(kết quả phải là `accepted / Notarized Developer ID`). File `.exe` cho Windows **chưa mua
+chứng chỉ ký số**, nên SmartScreen có thể cảnh báo ở lần chạy đầu — bấm **More info → Run
+anyway**. Đây là lý do trang này công bố SHA256: để bạn không phải tin lời chúng tôi.
+
+**Quét virus / Virus scan.** Kết quả VirusTotal cho v0.4.0 đang được quét lại và sẽ đăng
+ngay tại đây. Link VirusTotal được đánh theo mã SHA256, nên kết quả của bản cũ **không**
+áp dụng cho các file ở trên — công bố lại link cũ sẽ là nói sai, nên chúng tôi để trống
+thay vì để bạn tin nhầm.
+
+Kết quả của bản **v0.3.4** trước đó, để bạn tham khảo về xu hướng: hai `.dmg` được **0/58
+và 0/61** — không một engine nào báo gì; `.exe` được **2/70**, cả hai đều là suy đoán tự
+động dành cho ứng dụng chưa ký số (Sophos xếp "PUA", SecureAge là engine nhỏ hay báo nhầm
+với file chưa ký), trong khi Microsoft Defender, Kaspersky, BitDefender, ESET, Avast,
+Malwarebytes, Symantec và 62 engine khác đều báo sạch.
 
 <details>
 <summary>Cách kiểm tra / How to check</summary>
 
 **Windows (PowerShell):**
 ```powershell
-Get-FileHash .\AnguLite_0.3.4_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\AnguLite_0.4.0_x64-setup.exe -Algorithm SHA256
 ```
 
 **macOS (Terminal):**
 ```bash
-shasum -a 256 AnguLite_0.3.4_aarch64.dmg
+shasum -a 256 AnguLite_0.4.0_aarch64.dmg
 ```
 
 Chuỗi in ra phải trùng khớp với ở trên. Nếu khác → xoá file và tải lại từ đúng trang này.
@@ -123,20 +144,25 @@ chưa mua — khi app có người dùng thật, đây là khoản đầu tư đ
 
 Để cài: bấm **More info** → **Run anyway**.
 
-Không yên tâm? Kiểm tra SHA256 ở trên và xem link VirusTotal trước khi cài.
+Không yên tâm? Kiểm tra SHA256 ở trên trước khi cài.
 
-### macOS — về cảnh báo Gatekeeper
+### macOS — mở bình thường, không phải lách
 
-Mở file `.dmg`, kéo **AnguLite** vào thư mục **Applications**, rồi mở từ Launchpad.
+Từ v0.4.0, cả hai file `.dmg` đều **đã ký Apple Developer ID và notarize**: mở file, kéo
+**AnguLite** vào **Applications**, mở từ Launchpad. Không có cảnh báo Gatekeeper nào, và
+bạn không phải làm bất cứ thao tác lách nào.
 
-Nếu macOS báo app *"cannot be opened"* hoặc *"is damaged"*:
+Muốn tự kiểm trước khi cài, chạy trong Terminal:
 
-1. Mở **System Settings** → **Privacy & Security**
-2. Kéo xuống cuối, tìm dòng nhắc về AnguLite → bấm **Open Anyway**
-3. Xác nhận lần nữa khi được hỏi
+```bash
+spctl -a -vvv -t open --context context:primary-signature AnguLite_0.4.0_aarch64.dmg
+```
 
-> Trên macOS 15 (Sequoia) trở lên, mẹo chuột-phải → Open cũ **không còn tác dụng** —
-> phải vào System Settings như trên.
+Kết quả phải có `accepted` và `source=Notarized Developer ID`.
+
+> Nếu bạn đang dùng bản **0.3.4 trở về trước** và gặp cảnh báo *"cannot be opened"* hoặc
+> *"is damaged"*: những bản đó chưa notarize phần `.dmg`. Cách xử lý là cài bản 0.4.0 ở
+> trên, không cần lách nữa.
 
 ---
 
@@ -245,6 +271,29 @@ không bao giờ tự động cài sau lưng bạn.
 ---
 
 ## Changelog
+
+### v0.4.0 — 2026-08-18 — Nói cho nó biết bạn cần gì, thay vì đi tìm đúng cái icon
+
+**Tool mới, miễn phí**
+- **Fingerprint Checker** — mở một profile của bạn ra và để chính trình duyệt tự đo, rồi
+  chỉ ra những mâu thuẫn khiến tài khoản bị đánh dấu: đồng hồ một nước còn kết nối một nước
+  khác, ngôn ngữ lệch, WebRTC lộ địa chỉ mà proxy đáng lẽ phải giấu. Không có gì được tải lên.
+- **Proxy Checker** — dán tới 10.000 proxy, mọi lượt kiểm chạy từ máy bạn, danh sách không
+  rời khỏi máy. Proxy chết nói rõ lý do, proxy sống báo tốc độ, IP thoát, quốc gia và mức
+  độ che giấu. Đọc được đủ các định dạng mà list thường được bán.
+- **Startup Manager** (Windows) — xem và tắt những thứ tự khởi động cùng máy.
+
+**Mua đứt $5**
+- **Snippets** — gõ tắt ra đoạn văn bản dài, chèn thẳng vào ứng dụng đang mở, con trỏ dừng
+  đúng chỗ bạn đánh dấu.
+- **AI Text Actions** — bôi đen chữ ở bất kỳ đâu rồi bảo AI viết lại, tóm tắt, dịch; dùng
+  khoá AI của chính bạn nên không qua máy chủ nào của chúng tôi.
+
+**Khác**
+- Màn hình chính giờ nhận câu lệnh bằng lời thay vì bắt bạn đi tìm đúng cái icon.
+- Dùng được AnguLite từ Claude Desktop và các ứng dụng AI khác.
+- **macOS: bản `.dmg` nay đã ký Apple Developer ID và notarize** — mở bằng một cú
+  double-click, không còn phải lách qua cảnh báo Gatekeeper.
 
 ### v0.3.4 — 2026-07-17 — Money-safety & license hardening
 
