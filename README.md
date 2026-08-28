@@ -77,7 +77,7 @@ Windows & macOS.
 
 | Hệ điều hành | File | Dung lượng |
 |---|---|---|
-| **Windows 10/11** (64-bit) | [`AnguLite_0.4.0_x64-setup.exe`](https://github.com/anguless-com/angulite-releases/releases/latest/download/AnguLite_0.4.0_x64-setup.exe) | 7.3 MB |
+| **Windows 10/11** (64-bit) | Tạm gỡ xuống — bản Windows mới sẽ phát hành cùng v0.5.0 / *Temporarily withdrawn — a new Windows build ships with v0.5.0* | — |
 | **macOS** (Apple Silicon — M1/M2/M3/M4) | [`AnguLite_0.4.0_aarch64.dmg`](https://github.com/anguless-com/angulite-releases/releases/latest/download/AnguLite_0.4.0_aarch64.dmg) | 8.7 MB |
 | **macOS** (Intel) | [`AnguLite_0.4.0_x64.dmg`](https://github.com/anguless-com/angulite-releases/releases/latest/download/AnguLite_0.4.0_x64.dmg) | 9.5 MB |
 
@@ -89,7 +89,6 @@ Windows & macOS.
 **SHA256** — so sánh với file bạn vừa tải để chắc chắn không bị sửa đổi:
 
 ```
-8df13c2491c2d57136144a2df7ced19a80d0a8b1c853b70306b027c9e3bf687a  AnguLite_0.4.0_x64-setup.exe
 35b51ce87730ebc65e65ff5110da440eb3adbc714edd7d33602a3b032d01e1df  AnguLite_0.4.0_aarch64.dmg
 a561893e94e07d2d6e14d22ca32035bea37b33d34272fcfa9300207740f64e21  AnguLite_0.4.0_x64.dmg
 ```
