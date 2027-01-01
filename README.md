@@ -1,96 +1,53 @@
-<!--
-  SOURCE OF TRUTH for the PUBLIC mirror repo README (anguless-com/angulite-releases).
-  Edit here, then publish to the mirror. Keeping it version-controlled here means the
-  download page can't silently drift from what actually shipped.
-
-  Per release, update: (1) the version + date, (2) the download table's SHA256 values,
-  (3) the Changelog section (excerpt from CHANGELOG.md).
-
-  Compute checksums from the PUBLISHED artifacts, never from a local build:
-    gh release download vX.Y.Z --repo anguless-com/angulite-releases \
-      --pattern "*.dmg" --pattern "*-setup.exe"
-    sha256sum AnguLite_*.dmg AnguLite_*-setup.exe
-
-  PUBLISHED WHOLE 2026-07-29 as mirror commit 2d96a40 (README 8479 -> 10830 bytes).
-  No drift: the live page and this file are the same content. The earlier TRIMMED
-  variant (c9c5843, 2026-07-28) is superseded.
-
-  The four screenshots live in the mirror at docs/screenshots/*.png (commits 6799c27,
-  e77eebc, 85c1189, 1b02531). Image paths in this file are relative to the MIRROR, so
-  if you ever re-publish, push changed images BEFORE the README or the page renders
-  broken images in the gap.
-
-  2026-08-03 — the two .dmg files were RE-NOTARIZED and re-uploaded (they had shipped
-  unnotarized; tauri-action does the .app, never the .dmg — see
-  .agl/memory/runbook-dmg-notarization.md). Stapling rewrites the file, so both .dmg
-  SHA256 values changed and both were re-scanned on VirusTotal the same day. The .exe
-  was not touched, so its hash and link are unchanged from 2026-07-29.
-    aarch64.dmg  f8a06190… -> d36c56c2d500700262a3ce0d54c7df4c1578184927e43b2af2aabf4a50be4c8d
-    x64.dmg      3748d6b3… -> 2f69a426a0029295546d178fd92d9a1fb86dc5717a6585a0def242e4c2cb525c
-
-  VirusTotal — permalinks keyed by SHA256, so they stay correct for these exact
-  artifacts forever (.exe scanned 2026-07-29, both .dmg re-scanned 2026-08-03):
-    x64-setup.exe  2/70   Sophos "Generic ML PUA", SecureAge generic. Both are
-                          heuristics for an UNSIGNED installer, not real detections;
-                          Microsoft/Kaspersky/BitDefender/ESET all clean.
-    aarch64.dmg    0/58   re-scanned 2026-08-03 after notarization; tagged "signed"
-    x64.dmg        0/61   re-scanned 2026-08-03 after notarization; tagged "signed"
-                          (the denominators differ because VT runs a different engine
-                          count per scan — do NOT assume one ratio covers both files)
-  The .exe's 2/70 is direct evidence for the WIN-sign backlog item: code-signing would
-  clear both these flags and the SmartScreen warning in one purchase. A NEW RELEASE
-  NEEDS NEW SCANS — the hashes change, so these links will not cover it.
-
-  2026-08-18 — v0.4.0 PUBLISHED. This file was rewritten for it, and the reason is worth
-  remembering: publishing v0.4.0 while this page still named 0.3.4 files made EVERY
-  download link 404, because they all point through /releases/latest/download/<filename>
-  and the new release does not carry the old filenames. The page was a dead funnel until
-  this edit. Publishing a release and updating this file are ONE job, not two.
-
-  v0.4.0 SHA256, taken from the PUBLISHED artifacts (not a local build):
-    x64-setup.exe  8df13c2491c2d57136144a2df7ced19a80d0a8b1c853b70306b027c9e3bf687a
-    aarch64.dmg    35b51ce87730ebc65e65ff5110da440eb3adbc714edd7d33602a3b032d01e1df
-    x64.dmg        a561893e94e07d2d6e14d22ca32035bea37b33d34272fcfa9300207740f64e21
-
-  VIRUSTOTAL IS PENDING for v0.4.0 — there is no VT API key on any dev machine, so the
-  scan is a manual drag-and-drop of the three files at virustotal.com. Until then the
-  VT table is REMOVED rather than left pointing at 0.3.4 hashes: a permalink keyed by a
-  hash that is not the file being offered is a false claim, and this page's whole pitch
-  is that you do not have to take our word for it. To restore it, scan the three files,
-  then re-add the table with links of the form
-  https://www.virustotal.com/gui/file/<sha256-from-the-list-above>.
-
-  Both .dmg files ARE notarized + stapled this time (spctl: accepted, Notarized
-  Developer ID), so the macOS install section no longer teaches a Gatekeeper workaround.
--->
-
 # AnguLite
 
-**Bộ công cụ desktop cho dân làm online.** 13 tool miễn phí, chạy offline, không cần đăng ký.
-Windows & macOS.
+**Bộ công cụ desktop cho dân làm online.** 28 tool, trong đó 23 tool miễn phí và không cần
+đăng ký. Windows & macOS.
 
-*A free desktop toolbox for digital workers — 13 tools, fully offline, no account required.*
+*A desktop toolbox for macOS and Windows: 28 tools, 23 of them free with no account. The
+other 5 unlock once, for $5 or $10. English site: [angulite.app](https://angulite.app).*
 
 ---
 
-## ⬇️ Tải về / Download — v0.4.0
+## ⚠️ Đang dùng v0.4.0? Đọc mục này trước
+
+**Nếu bạn dùng v0.4.0 trên Windows: hãy cập nhật ngay, và đừng chạy Deep Clean nữa cho tới
+khi cập nhật xong.** Bản đó có một lỗi nghiêm trọng: mục dọn "Application Caches" nhận nhầm
+`%LOCALAPPDATA%`, thư mục chứa phần mềm đã cài, là thư mục cache, nên một lượt dọn sâu có
+thể xoá vĩnh viễn file của chương trình bạn đang dùng. Chúng tôi đã **gỡ file tải Windows
+của v0.4.0 xuống ngày 28/08/2026**, đúng ngày phát hiện lỗi, nhưng máy đã cài rồi thì vẫn
+còn lỗi cho tới khi bạn cập nhật. v0.6.0 đã sửa: một thư mục phải tự nhận là cache thì mới
+bị quét.
+
+**Lần này bạn phải tải tay một lần, trên cả Mac lẫn Windows.** Chúng tôi đã thay khoá ký bản
+cập nhật vì lý do bảo mật. v0.4.0 kiểm tra chữ ký bằng khoá cũ nằm sẵn bên trong nó, nên nó
+có thể thấy bản mới nhưng sẽ **từ chối** cài. Tải v0.6.0 ở bảng dưới và cài đè lên là xong;
+profile, cài đặt và tool đã mở khoá giữ nguyên. Từ v0.6.0 trở đi, cập nhật lại chạy ngay
+trong app.
+
+*On 0.4.0? Download this version once by hand and install it over the old one: the key that
+signs updates was replaced. On Windows, do not run Deep Clean before you update.*
+
+---
+
+## ⬇️ Tải về / Download — v0.6.0
 
 | Hệ điều hành | File | Dung lượng |
 |---|---|---|
-| **Windows 10/11** (64-bit) | Tạm gỡ xuống — bản Windows mới sẽ phát hành cùng v0.5.0 / *Temporarily withdrawn — a new Windows build ships with v0.5.0* | — |
-| **macOS** (Apple Silicon — M1/M2/M3/M4) | [`AnguLite_0.4.0_aarch64.dmg`](https://github.com/anguless-com/angulite-releases/releases/latest/download/AnguLite_0.4.0_aarch64.dmg) | 8.7 MB |
-| **macOS** (Intel) | [`AnguLite_0.4.0_x64.dmg`](https://github.com/anguless-com/angulite-releases/releases/latest/download/AnguLite_0.4.0_x64.dmg) | 9.5 MB |
+| **Windows 10/11** (64-bit) | [`AnguLite_0.6.0_x64-setup.exe`](https://github.com/anguless-com/angulite-releases/releases/latest/download/AnguLite_0.6.0_x64-setup.exe) | 17.4 MB |
+| **macOS** (Apple Silicon — chip M) | [`AnguLite_0.6.0_aarch64.dmg`](https://github.com/anguless-com/angulite-releases/releases/latest/download/AnguLite_0.6.0_aarch64.dmg) | 20.6 MB |
+| **macOS** (Intel) | [`AnguLite_0.6.0_x64.dmg`](https://github.com/anguless-com/angulite-releases/releases/latest/download/AnguLite_0.6.0_x64.dmg) | 23.5 MB |
 
-> Không chắc máy Mac nào? → Apple menu →  About This Mac. Thấy "Apple M1/M2/M3/M4" thì tải bản
-> Apple Silicon, thấy "Intel" thì tải bản Intel.
+> Không chắc máy Mac nào? → Apple menu →  About This Mac. Thấy "Apple M…" thì tải bản
+> Apple Silicon, thấy "Intel" thì tải bản Intel. Cần macOS 10.15 Catalina trở lên.
 
 ### 🔒 Kiểm tra file (khuyến khích) / Verify your download
 
 **SHA256** — so sánh với file bạn vừa tải để chắc chắn không bị sửa đổi:
 
 ```
-35b51ce87730ebc65e65ff5110da440eb3adbc714edd7d33602a3b032d01e1df  AnguLite_0.4.0_aarch64.dmg
-a561893e94e07d2d6e14d22ca32035bea37b33d34272fcfa9300207740f64e21  AnguLite_0.4.0_x64.dmg
+8a05fdd9b9bea9c4261b559a132f79ebe238bc5c6abe651be4b2bac541069728  AnguLite_0.6.0_x64-setup.exe
+028e82f636c4ae857f164b9dcd407b44e46b18653a45ce7a82aaebf3f719fc93  AnguLite_0.6.0_aarch64.dmg
+a588ca7916d51fed9ccd77d0e1ac36a3f1b3aa32cc02a3874054a3488814cf99  AnguLite_0.6.0_x64.dmg
 ```
 
 Cách kiểm: `shasum -a 256 <file>` trên macOS, `certutil -hashfile <file> SHA256` trên Windows.
@@ -102,28 +59,36 @@ và có thể tự kiểm bằng `spctl -a -vvv -t open --context context:primar
 chứng chỉ ký số**, nên SmartScreen có thể cảnh báo ở lần chạy đầu — bấm **More info → Run
 anyway**. Đây là lý do trang này công bố SHA256: để bạn không phải tin lời chúng tôi.
 
-**Quét virus / Virus scan.** Kết quả VirusTotal cho v0.4.0 đang được quét lại và sẽ đăng
-ngay tại đây. Link VirusTotal được đánh theo mã SHA256, nên kết quả của bản cũ **không**
-áp dụng cho các file ở trên — công bố lại link cũ sẽ là nói sai, nên chúng tôi để trống
-thay vì để bạn tin nhầm.
+**Quét virus / Virus scan** — 01/01/2027, đúng ba file ở bảng trên:
 
-Kết quả của bản **v0.3.4** trước đó, để bạn tham khảo về xu hướng: hai `.dmg` được **0/58
-và 0/61** — không một engine nào báo gì; `.exe` được **2/70**, cả hai đều là suy đoán tự
-động dành cho ứng dụng chưa ký số (Sophos xếp "PUA", SecureAge là engine nhỏ hay báo nhầm
-với file chưa ký), trong khi Microsoft Defender, Kaspersky, BitDefender, ESET, Avast,
-Malwarebytes, Symantec và 62 engine khác đều báo sạch.
+| File | Kết quả |
+|---|---|
+| `AnguLite_0.6.0_x64-setup.exe` | [0/70, sạch](https://www.virustotal.com/gui/file/8a05fdd9b9bea9c4261b559a132f79ebe238bc5c6abe651be4b2bac541069728) |
+| `AnguLite_0.6.0_aarch64.dmg` | ĐANG QUÉT |
+| `AnguLite_0.6.0_x64.dmg` | ĐANG QUÉT |
+
+> Link trỏ theo mã SHA256, nên nó luôn ứng với **đúng** file bạn tải — không phải một bản
+> build khác.
+
+File `.exe` của v0.4.0 từng bị 3 trên 71 phần mềm diệt virus gắn cờ, trong đó có Microsoft Defender. Tính năng
+gây ra cảnh báo đó đã được gỡ bỏ. File `.exe` của v0.6.0 không bị phần mềm nào gắn cờ.
+
+Chúng tôi **sẽ không** bảo bạn tắt phần mềm diệt virus hay thêm ngoại lệ để chạy file này.
+Đó đúng là câu mà kẻ phát tán mã độc hay nói, và bạn không có lý do gì để tin chúng tôi hơn
+tin Defender. Nếu thấy không yên tâm: hãy tự đối chiếu SHA256 với link VirusTotal ở trên rồi
+tự quyết định.
 
 <details>
 <summary>Cách kiểm tra / How to check</summary>
 
 **Windows (PowerShell):**
 ```powershell
-Get-FileHash .\AnguLite_0.4.0_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\AnguLite_0.6.0_x64-setup.exe -Algorithm SHA256
 ```
 
 **macOS (Terminal):**
 ```bash
-shasum -a 256 AnguLite_0.4.0_aarch64.dmg
+shasum -a 256 AnguLite_0.6.0_aarch64.dmg
 ```
 
 Chuỗi in ra phải trùng khớp với ở trên. Nếu khác → xoá file và tải lại từ đúng trang này.
@@ -147,70 +112,94 @@ Không yên tâm? Kiểm tra SHA256 ở trên trước khi cài.
 
 ### macOS — mở bình thường, không phải lách
 
-Từ v0.4.0, cả hai file `.dmg` đều **đã ký Apple Developer ID và notarize**: mở file, kéo
-**AnguLite** vào **Applications**, mở từ Launchpad. Không có cảnh báo Gatekeeper nào, và
+Từ v0.4.0 trở đi, cả hai file `.dmg` đều **đã ký Apple Developer ID và notarize**: mở file, kéo
+**AnguLite** vào **Applications**, rồi mở nó từ thư mục đó. Không có cảnh báo Gatekeeper nào, và
 bạn không phải làm bất cứ thao tác lách nào.
 
 Muốn tự kiểm trước khi cài, chạy trong Terminal:
 
 ```bash
-spctl -a -vvv -t open --context context:primary-signature AnguLite_0.4.0_aarch64.dmg
+spctl -a -vvv -t open --context context:primary-signature AnguLite_0.6.0_aarch64.dmg
 ```
 
 Kết quả phải có `accepted` và `source=Notarized Developer ID`.
 
 > Nếu bạn đang dùng bản **0.3.4 trở về trước** và gặp cảnh báo *"cannot be opened"* hoặc
-> *"is damaged"*: những bản đó chưa notarize phần `.dmg`. Cách xử lý là cài bản 0.4.0 ở
+> *"is damaged"*: những bản đó chưa notarize phần `.dmg`. Cách xử lý là cài bản 0.6.0 ở
 > trên, không cần lách nữa.
 
 ---
 
 ## 🧰 Có gì bên trong / What's inside
 
-### Miễn phí — 13 tool, vĩnh viễn, không cần tài khoản
+### Miễn phí — 23 tool, vĩnh viễn, không cần tài khoản
 
 | Tool | Làm gì |
 |---|---|
 | **Browser Profiles** | Quét & mở nhanh mọi profile Chrome / Edge / Brave đang có trên máy |
-| **System Cleaner** | Dọn temp, cache, log — kể cả cache dev (npm, cargo, pip) |
+| **System Cleaner** | Dọn temp, cache, log — mỗi mục nói rõ nó là gì và xoá đi thì mất gì |
+| **Duplicate Finder** | Tìm file trùng nhau **theo nội dung**, không phải theo tên; xoá vào Thùng rác |
+| **File Organizer** | Dồn một thư mục bừa bộn vào các nhóm, xem trước rồi mới chuyển |
 | **Batch Rename** | Đổi tên file hàng loạt: find & replace, đánh số, đổi đuôi |
-| **Clipboard History** | Lịch sử copy, tìm kiếm, ghim mục hay dùng |
-| **Port Manager** | Xem port nào đang bị chiếm, kill process, phát hiện xung đột |
-| **PDF Tools** | Gộp, tách, nén, PDF → ảnh, ảnh → PDF |
-| **Image Tools** | Resize, đổi định dạng, nén, **xoá metadata GPS**, ảnh → Base64 |
+| **Text from Picture** | Lấy chữ ra khỏi ảnh chụp màn hình — ảnh **không rời khỏi máy**, chạy được cả khi mất mạng |
+| **Watermark & Photo Info** | Xem ảnh của bạn đang tiết lộ gì (nơi chụp, thiết bị), xoá đi, hoặc đóng dấu lên |
+| **Authenticator Codes** | Mã đăng nhập 2 lớp ngay trên máy; khoá bí mật cất trong kho mật khẩu của hệ điều hành |
+| **Archive** | Nhìn vào trong file nén trước khi giải, **sửa được tên file bị lỗi font** |
+| **PDF Tools** | Gộp, tách, nén, PDF ↔ ảnh, và **bôi đen chữ thật sự mất** chứ không phải phủ hộp đen lên |
+| **Image Tools** | Resize, đổi định dạng, nén, xoá metadata GPS, ảnh → Base64 |
 | **QR Code** | Tạo QR từ text/URL, QR WiFi, QR danh thiếp, đọc QR từ ảnh |
 | **Text Tools** | Đếm từ, đổi hoa/thường, so sánh 2 văn bản, lọc trùng, sắp xếp |
 | **Password Generator** | Mật khẩu ngẫu nhiên & passphrase dễ nhớ |
 | **Color Picker** | Lấy màu bất kỳ trên màn hình, đổi HEX / RGB / HSL |
+| **Clipboard History** | Lịch sử copy, tìm kiếm, ghim mục hay dùng |
 | **Quick Notes** | Ghi chú Markdown, tự động lưu |
+| **Port Manager** | Xem port nào đang bị chiếm, lọc riêng chỗ xung đột, dừng nhiều port một lượt |
+| **Fingerprint Checker** | Để chính trình duyệt tự đo và chỉ ra mâu thuẫn khiến tài khoản bị đánh dấu |
+| **Proxy Checker** | Kiểm tới 10.000 proxy, chạy từ máy bạn, danh sách không rời khỏi máy |
+| **Dev Tools** | JSON / Base64 / JWT / hash / timestamp — mấy thứ hay phải dán lên web lạ |
 | **App Uninstaller** *(chỉ macOS)* | Gỡ app sạch sẽ, dò file sót 10 tầng, chừa 27 app hệ thống |
+| **Startup Manager** *(chỉ Windows)* | Xem và tắt những thứ tự khởi động cùng máy |
 
-### Pro — $5 mua đứt, không subscription
+### Trả phí — mua đứt một lần, không thuê bao
 
-Mở khoá **vĩnh viễn**, trả một lần. Không mua thì 13 tool trên vẫn dùng bình thường, không giới hạn.
+Ba tool đầu có phần miễn phí dùng được ngay, không cần tài khoản. Mở khoá là **vĩnh viễn**.
 
-| Tool | Làm gì |
-|---|---|
-| **System Cleaner Pro** | Dọn rác tự động theo lịch (ngày/tuần/tháng), cảnh báo khi rác vượt ngưỡng, chạy nền ở khay hệ thống |
-| **Windows Optimizer** *(chỉ Windows)* | Tinh chỉnh Windows theo nhóm, **có rollback đầy đủ** cho mọi thay đổi |
+| Tool | Giá | Miễn phí | Mở khoá thêm |
+|---|---|---|---|
+| **Voice to Text** | $10 | 10 phút đầu của mọi bản ghi, ra chữ | Bản ghi dài bao nhiêu cũng được, xuất phụ đề (SRT, VTT) và Word |
+| **Product Photos** | $5 | Đổi cỡ ảnh theo sàn, không giới hạn số ảnh; tách nền 3 ảnh mỗi lượt | Tách nền cả lô |
+| **Agent Profiles** *(chỉ macOS)* | $5 | Claude Code, Codex, pi, Antigravity, Gemini CLI với tài khoản mặc định, bao nhiêu tab cũng được | Thêm tài khoản của chính bạn cho Claude Code, Codex và pi, chạy song song |
+| **System Cleaner Pro** | $5 | — | Kiểm tra rác theo lịch (ngày/tuần/tháng) và cảnh báo khi vượt ngưỡng. Nó chỉ báo cáo; xoá gì vẫn do bạn quyết |
+| **Windows Optimizer** *(chỉ Windows)* | $5 | — | Tinh chỉnh quyền riêng tư và hiệu năng Windows, thay đổi nào cũng hoàn lại được |
+
+Voice to Text và Product Photos chạy ngay trên máy bạn. Lần đầu dùng, mỗi tool tải model của
+nó một lần (khoảng 570 MB và 180 MB).
+
+**Voice to Text nhanh nhất trên Mac chip Apple**, chỉ mất vài giây. Trên Windows và Mac Intel, hãy tính
+thời gian chờ gần bằng độ dài bản ghi, máy cũ thì lâu hơn vài lần. Máy cần bộ xử lý có AVX2 (hầu hết
+máy từ năm 2013 trở đi đều có). Hãy thử 10 phút miễn phí trên máy của bạn trước khi mua.
 
 ---
 
 ## 🔐 Quyền riêng tư / Privacy
 
-- **13 tool miễn phí chạy 100% offline.** File của bạn không rời khỏi máy — không upload đi đâu cả.
-- **Không cần đăng nhập** để dùng tool miễn phí. Tài khoản chỉ cần khi mua tool Pro.
-- **Không quảng cáo, không bán dữ liệu, không theo dõi hành vi.**
-- App chỉ kết nối mạng khi: (1) kiểm tra bản cập nhật, (2) bạn chủ động mua tool Pro.
+- **File của bạn được xử lý trên máy bạn.** PDF, ảnh, bản ghi âm, ghi chú, clipboard: không
+  tải lên đâu cả.
+- **Không cần đăng nhập** để dùng tool miễn phí. Tài khoản chỉ cần khi mua tool trả phí.
+- **Không bán dữ liệu, không theo dõi hành vi, không quảng cáo của bên thứ ba.** Trong app có
+  một thẻ giới thiệu AnguLogin, sản phẩm khác của chúng tôi.
+- App kết nối mạng khi: kiểm tra bản cập nhật, tải model lần đầu, bạn dùng trợ lý AI (bằng
+  khoá của chính bạn), Proxy Checker, kiểm tra mật khẩu bị lộ, và khi đăng nhập hoặc mua
+  tool. Chi tiết: [angulite.app/privacy](https://angulite.app/privacy).
 
 ---
 
 ## 🖼️ Ảnh màn hình / Screenshots
 
-**Kho tool — 15 tool, mở thẳng không cần cài từng cái**
-*The tool catalogue — open any of them in one click.*
+**Trang Tools — 28 tool, mở thẳng không cần cài từng cái**
+*The Tools page: open any of them in one click.*
 
-![Kho tool AnguLite](docs/screenshots/01-store.png)
+![Trang Tools của AnguLite](docs/screenshots/01-store.png)
 
 **Text Tools — đếm từ, đổi chữ hoa/thường, so sánh, sắp xếp**
 *Text Tools — word count, case conversion, diff and sorting, updating as you type.*
@@ -242,22 +231,23 @@ bằng SHA256 ở trên và link VirusTotal.
 <details>
 <summary><b>Có thu thập dữ liệu của tôi không?</b></summary>
 
-Không. Các tool miễn phí xử lý hoàn toàn trên máy bạn, không gửi file đi đâu. App chỉ ra Internet
-để kiểm tra cập nhật và để xử lý thanh toán khi bạn chủ động mua tool Pro.
+Không. File của bạn được xử lý trên máy bạn, không gửi đi đâu. Những lúc app cần Internet được
+liệt kê ở mục Quyền riêng tư phía trên.
 </details>
 
 <details>
 <summary><b>Free thật hay dùng vài lần rồi đòi tiền?</b></summary>
 
-Free thật, vĩnh viễn, không giới hạn số lần dùng, không watermark. Chỉ 2 tool Pro là trả phí,
-**$5 mua đứt một lần**, không subscription.
+Free thật, vĩnh viễn, không giới hạn số lần dùng, không watermark. Chỉ 5 tool là trả phí,
+**$5 hoặc $10, mua đứt một lần**, không thuê bao. Ba trong số đó có phần miễn phí.
 </details>
 
 <details>
-<summary><b>Mua tool Pro thanh toán thế nào?</b></summary>
+<summary><b>Mua tool trả phí thanh toán thế nào?</b></summary>
 
-Qua LemonSqueezy (thẻ quốc tế). Bạn nạp ví trong app (tối thiểu $5) rồi dùng số dư mở khoá tool.
-Mức nạp tối thiểu bằng đúng giá 1 tool nên không bị kẹt tiền lẻ. Số dư không hết hạn.
+Qua Lemon Squeezy (thẻ quốc tế). Bạn nạp ví trong app ($5, $10 hoặc $20) rồi dùng số dư mở
+khoá tool. Số dư không hết hạn, và hoàn tiền được trong 14 ngày:
+[chính sách hoàn tiền](https://angulite.app/refund).
 </details>
 
 <details>
@@ -270,6 +260,89 @@ không bao giờ tự động cài sau lưng bạn.
 ---
 
 ## Changelog
+
+### v0.6.0 — 01/01/2027 — Voice to Text, Product Photos và Agent Profiles
+
+v0.5.0 đã dựng nhưng chưa từng phát hành, nên mọi thay đổi của nó nằm trong bản này.
+
+**Tool mới có phần miễn phí**
+- **Voice to Text** ($10) — chọn bản ghi âm hoặc video, AnguLite viết lại lời nói kèm mốc thời
+  gian từng dòng. Chạy trên máy bạn, không tải gì lên.
+- **Product Photos** ($5) — ảnh chụp điện thoại thành ảnh bán hàng: tách nền, căn giữa, đúng cỡ
+  Amazon, Shopify, eBay, Etsy, Shopee.
+- **Agent Profiles** ($5, chỉ macOS) — Claude Code, Codex, pi, Antigravity và Gemini CLI trong
+  các tab, có chia ô, tìm kiếm và mở lại sau khi khởi động lại app.
+
+**Sửa và cải thiện**
+- **QR Code** tạo được mã trở lại và chép được hình mã. Ở v0.4.0, bấm tạo mã chỉ hiện báo lỗi.
+- **PDF Tools:** đổi ảnh thành PDF chạy được (v0.4.0 báo lỗi), và đổi chữ thành PDF viết được tiếng Việt.
+- **Mac:** Password Generator xoá mật khẩu đã chép sau 30 giây như đã hứa, Clipboard History tự lưu được
+  khi mở màn hình của nó, và Convert to WebP ra đúng file WebP. Ba chỗ này ở v0.4.0 không chạy trên Mac.
+- **Browser Profiles:** proxy có tên đăng nhập và mật khẩu nay chạy được, và đổi được tên
+  profile.
+- **Mac:** bấm biểu tượng ở Dock mở lại cửa sổ. App nay cần macOS 10.15 trở lên.
+- **Bảo mật:** bản vá cho PDF bôi đen, Archive, Clipboard History, System Cleaner và Proxy
+  Checker, cùng 6 thư viện mà app dùng.
+- **File nhật ký** (tối đa 2 MB) nằm trên máy bạn, không gửi đi đâu, để bạn đính kèm khi báo lỗi.
+
+**⚠️ Sửa lỗi nghiêm trọng trên Windows**
+- Mục dọn "Application Caches" từng nhận nhầm `%LOCALAPPDATA%` — thư mục chứa phần mềm đã
+  cài — là thư mục cache, nên một lượt Deep Clean có thể **xoá vĩnh viễn file của chương
+  trình bạn đang dùng**. Chuyện này đã xảy ra thật trên máy của chúng tôi ngày 28/08/2026.
+  File tải Windows của v0.4.0 đã bị gỡ xuống ngay hôm đó. Nay một thư mục phải **tự nhận là
+  cache** thì mới bị quét: trên đúng cái máy gặp sự cố, số file được đề nghị xoá giảm từ
+  89.177 xuống 1.421, và cả 1.421 đều đúng là cache.
+
+**Tool mới, miễn phí**
+- **File Organizer** — dồn một thư mục bừa bộn vào các nhóm, xem trước rồi mới chuyển, và
+  hoàn tác được.
+- **Text from Picture** — lấy chữ ra khỏi ảnh chụp màn hình hoặc ảnh chụp. **Ảnh không rời
+  khỏi máy**, không cần mạng, và không làm file cài nặng thêm chút nào vì nó dùng bộ nhận
+  dạng chữ mà macOS và Windows đã có sẵn.
+- **Authenticator Codes** — mã đăng nhập 2 lớp ngay trên máy, cạnh tài khoản dùng nó. Khoá
+  bí mật cất trong **kho mật khẩu của chính hệ điều hành**, không bao giờ nằm trong file
+  AnguLite tự ghi. Nó cũng báo nếu đồng hồ máy bạn sai — nguyên nhân phổ biến nhất khiến mã
+  bị từ chối.
+- **Watermark & Photo Info** — ảnh điện thoại có thể mang theo **nơi chụp**, thiết bị và
+  thời điểm. Xem nó nói gì bằng lời dễ hiểu, xoá đi hàng loạt, hoặc đóng dấu của bạn lên.
+  Bản gốc không bị đụng tới.
+- **Duplicate Finder** — tìm file trùng **theo nội dung**, không phải theo tên và dung
+  lượng (đó là cách file sai bị xoá nhầm). Một nhóm không bao giờ bị xoá mất bản cuối cùng,
+  và thứ bị xoá đi vào Thùng rác.
+- **Archive** — nhìn vào trong file nén trước khi giải, và **sửa được tên file bị lỗi font**
+  từ máy Hàn/Nhật/Trung: đổi bảng mã rồi xem danh sách tự đúng lại.
+
+**PDF Tools: 6 chế độ thành 9**
+- **Nén** và cho bạn biết nó đã đánh đổi những gì — trước khi bạn lưu, không phải sau khi
+  đã gửi đi.
+- **Xuất ra ảnh**, mỗi trang một file.
+- **Bôi đen** — hầu hết công cụ chỉ vẽ một hộp đen đè lên chữ, chữ vẫn nằm dưới và bôi đen
+  copy ra được. Cái này **xoá chữ đi**, rồi tự đọc lại file mình vừa tạo; còn sót một chữ
+  là nó từ chối lưu.
+
+**Đã gỡ bỏ — Snippets và AI Text Actions**
+- Hai tool này bị **rút hẳn**, khỏi app và khỏi bảng giá. Chưa ai mua nên không có gì phải
+  hoàn tiền. Lý do: phần chạy trên Windows của chúng chính là thứ Windows Defender báo là
+  `Trojan:Win32/Wacatac.B!ml`. Để gõ tắt chèn chữ vào ứng dụng bạn đang mở, một bộ gõ tắt
+  buộc phải theo dõi clipboard, tìm cửa sổ và bắn phím vào đó — **đúng những gì một
+  keylogger làm**, và không máy quét nào phân biệt được từ bên ngoài. Chúng tôi không muốn
+  phát hành một file mà Windows sẽ xoá.
+- **Clipboard History không bị ảnh hưởng và vẫn miễn phí.**
+
+**Dễ dùng hơn ở chỗ quan trọng nhất**
+- **Xoá profile trình duyệt giờ nói rõ nó xoá cái gì** — một profile là mật khẩu đã lưu,
+  cookie, bookmark và lịch sử của cả một danh tính duyệt web. Xoá nhiều thì nó **liệt kê
+  tên ra**, và bắt bạn xác nhận là đã hiểu.
+- **System Cleaner không còn tự tích sẵn mọi thứ.** Temp, cache và log được tích vì chúng
+  tự sinh lại không tốn gì; cache lập trình, Docker và AI thì **không**, vì dựng lại tốn
+  thời gian và băng thông của bạn. Mỗi mục nói rõ nó là gì và xoá đi thì mất gì, tổng rác
+  giờ có mẫu số (dung lượng ổ còn trống), và **mỗi lần dọn đều ghi lại đã xoá những gì**.
+- **Port Manager** — sắp xếp, lọc riêng chỗ xung đột, chọn nhiều port dừng một lượt, copy
+  được PID ra. Nút "Force stop" chuyển vào menu của từng dòng: thao tác lấy lại được thì
+  một cú bấm, thao tác không lấy lại được thì tốn thêm một cú có chủ ý.
+- **Ví tiền**: mỗi giao dịch hiện luôn số dư còn lại sau nó.
+- **Đọc dễ hơn**: cỡ chữ nhỏ nhất được nâng lên sàn, 12 chỗ chữ mờ khó đọc đã được **đo
+  thật** trên app đang chạy rồi sửa, và toàn bộ 32 màn hình dùng được bằng bàn phím.
 
 ### v0.4.0 — 2026-08-18 — Nói cho nó biết bạn cần gì, thay vì đi tìm đúng cái icon
 
@@ -325,5 +398,4 @@ lớn, đó là việc của **[AnguLogin](https://angulogin.com)**.
 
 ---
 
-<sub>AnguLite được xây bằng Tauri 2 (Rust) + Angular 21 — nên installer chỉ ~10 MB và nhẹ RAM.
-Đây là repo phát hành; mã nguồn ở repo riêng.</sub>
+<sub>AnguLite được xây bằng Tauri 2 (Rust) và Angular. Đây là repo phát hành; mã nguồn ở repo riêng.</sub>
