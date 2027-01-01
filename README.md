@@ -64,7 +64,7 @@ anyway**. Đây là lý do trang này công bố SHA256: để bạn không ph�
 | File | Kết quả |
 |---|---|
 | `AnguLite_0.6.0_x64-setup.exe` | [0/70, sạch](https://www.virustotal.com/gui/file/8a05fdd9b9bea9c4261b559a132f79ebe238bc5c6abe651be4b2bac541069728) |
-| `AnguLite_0.6.0_aarch64.dmg` | [1/61, chỉ Microsoft gắn cờ](https://www.virustotal.com/gui/file/028e82f636c4ae857f164b9dcd407b44e46b18653a45ce7a82aaebf3f719fc93) |
+| `AnguLite_0.6.0_aarch64.dmg` | [0/62, sạch](https://www.virustotal.com/gui/file/028e82f636c4ae857f164b9dcd407b44e46b18653a45ce7a82aaebf3f719fc93) |
 | `AnguLite_0.6.0_x64.dmg` | [0/62, sạch](https://www.virustotal.com/gui/file/a588ca7916d51fed9ccd77d0e1ac36a3f1b3aa32cc02a3874054a3488814cf99) |
 
 > Link trỏ theo mã SHA256, nên nó luôn ứng với **đúng** file bạn tải — không phải một bản
@@ -72,10 +72,6 @@ anyway**. Đây là lý do trang này công bố SHA256: để bạn không ph�
 
 File `.exe` của v0.4.0 từng bị 3 trên 71 phần mềm diệt virus gắn cờ, trong đó có Microsoft Defender. Tính năng
 gây ra cảnh báo đó đã được gỡ bỏ. File `.exe` của v0.6.0 không bị phần mềm nào gắn cờ.
-
-Với file cho Mac chip Apple, Microsoft ghi `Trojan:Script/Wacatac.B!ml`. Đuôi `!ml` nghĩa là mô hình máy học của họ
-đoán, không phải nhận ra một mã độc cụ thể. 60 phần mềm còn lại không thấy gì, bản cho Mac Intel dựng từ cùng mã nguồn
-thì sạch, và Apple đã quét rồi notarize cả hai file.
 
 Chúng tôi **sẽ không** bảo bạn tắt phần mềm diệt virus hay thêm ngoại lệ để chạy file này.
 Đó đúng là câu mà kẻ phát tán mã độc hay nói, và bạn không có lý do gì để tin chúng tôi hơn
